@@ -31,6 +31,7 @@ func parseModelCatalog(output string) ([]string, error) {
 		line = strings.TrimSpace(line)
 		switch {
 		case line == "":
+		case !isCatalog && (line == "You are logged in with grok.com." || line == "You are using XAI_API_KEY."):
 		case strings.HasPrefix(line, "Default model:") && !isCatalog:
 		case line == "Available models:" && !isCatalog:
 			isCatalog = true
