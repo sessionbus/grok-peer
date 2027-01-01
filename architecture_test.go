@@ -23,7 +23,7 @@ import (
 const (
 	peersModule             = "github.com/sessionbus/grok-peer"
 	sdkModule               = "github.com/antst/sessionbus/bus/sdk/go"
-	sdkVersion              = "v0.5.17-0.20261226121051-2bd87143bc51"
+	sdkVersion              = "v0.5.17"
 	citationCount           = 20
 	citationReachabilitySHA = "9acd760a81edb9647e9154f34c3bc236cf4b68b2756d7fbf8885e3feb778b170"
 	factsHeader             = "> Historical source note: citations to pre-split Sessionbus paths resolve in\n> the Forgejo `ai/sessionbus` repository through its `legacy-*` branches.\n> Citations to product source resolve in the external repository and full\n> commit recorded by the split archive manifest. Host evidence paths are\n> immutable external artifacts, not repository paths."
@@ -71,7 +71,7 @@ func TestModuleAndImportBoundary(t *testing.T) {
 	if !bytes.Contains(module, []byte("module "+peersModule+"\n")) || !bytes.Contains(module, []byte(sdkModule+" "+sdkVersion+"\n")) {
 		t.Fatalf("go.mod violates the peers module shape:\n%s", module)
 	}
-	if !bytes.Contains(module, []byte("github.com/sessionbus/peer-common v0.0.0-20261226133025-a2f50ba45947\n")) {
+	if !bytes.Contains(module, []byte("github.com/sessionbus/peer-common v0.0.0-20270101184739-3aae6fca0f6f\n")) {
 		t.Fatal("shared support must use the reviewed immutable module version")
 	}
 	if bytes.Contains(module, []byte("replace ")) {
